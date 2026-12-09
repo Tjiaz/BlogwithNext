@@ -1,105 +1,147 @@
-import React from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
-import { Database, Download, ExternalLink } from "lucide-react";
+import {
+  ArrowRight,
+  BookOpen,
+  Code2,
+  Database,
+  FileText,
+} from "lucide-react";
+import NewsletterSignup from "@/components/home/NewsletterSignup";
 
-const datasets = [
+export const metadata: Metadata = {
+  title: "Dataset Library for Python and Data Science",
+  description:
+    "The AzByteGems dataset library is being prepared. Get updates as documented datasets and practical examples are published.",
+  alternates: { canonical: "/datasets" },
+};
+
+const releaseDetails = [
   {
-    id: 1,
-    title: "Machine Learning Datasets",
-    description: "Curated collection of ML datasets for training and testing models",
-    category: "Machine Learning",
-    size: "2.5 GB",
-    downloads: 1250,
+    icon: FileText,
+    title: "Source and licence",
+    description:
+      "Where the data came from, how it was prepared, and the terms that apply to using it.",
   },
   {
-    id: 2,
-    title: "Natural Language Processing Corpus",
-    description: "Large text corpus for NLP tasks and language model training",
-    category: "NLP",
-    size: "5.2 GB",
-    downloads: 890,
+    icon: Database,
+    title: "A clear data dictionary",
+    description:
+      "File format, column descriptions, known limitations, and a small preview where possible.",
   },
   {
-    id: 3,
-    title: "Computer Vision Image Dataset",
-    description: "High-quality image dataset for computer vision projects",
-    category: "Computer Vision",
-    size: "8.1 GB",
-    downloads: 2100,
-  },
-  {
-    id: 4,
-    title: "Data Engineering Sample Data",
-    description: "Sample datasets for data pipeline development and testing",
-    category: "Data Engineering",
-    size: "1.8 GB",
-    downloads: 650,
+    icon: Code2,
+    title: "A practical starting point",
+    description:
+      "Example code or a related tutorial to help you load the data and start exploring it.",
   },
 ];
 
 export default function DatasetsPage() {
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="text-center mb-12">
-          <h1 className="text-4xl font-bold text-gray-900 dark:text-gray-100 mb-4">Datasets</h1>
-          <p className="text-xl text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
-            Explore our curated collection of high-quality datasets for machine learning,
-            data science, and AI projects.
+    <main className="min-h-screen bg-gray-50 dark:bg-gray-900">
+      <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
+        <header className="mx-auto mb-10 max-w-3xl text-center">
+          <p className="mb-3 text-sm font-semibold uppercase tracking-[0.18em] text-[#0a73b0] dark:text-sky-300">
+            AzByteGems data library
           </p>
-        </div>
+          <h1 className="text-4xl font-bold tracking-tight text-gray-900 dark:text-gray-100 sm:text-5xl">
+            Datasets with the context you need to use them
+          </h1>
+          <p className="mx-auto mt-5 max-w-2xl text-lg leading-8 text-gray-600 dark:text-gray-300">
+            We’re preparing a library of practical datasets for Python, data
+            science, and AI projects. Each release will include the details
+            needed to understand the data before you use it.
+          </p>
+        </header>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {datasets.map((dataset) => (
-            <div
-              key={dataset.id}
-              className="bg-white dark:bg-gray-800 rounded-lg shadow p-6 hover:shadow-lg transition-shadow"
-            >
-              <div className="flex items-center mb-4">
-                <Database className="w-8 h-8 text-[#0a73b0] dark:text-blue-400 mr-3" />
-                <h2 className="text-xl font-semibold text-gray-900 dark:text-gray-100">{dataset.title}</h2>
-              </div>
-
-              <p className="text-gray-600 dark:text-gray-400 mb-4">{dataset.description}</p>
-
-              <div className="flex items-center justify-between mb-4">
-                <span className="px-3 py-1 bg-[#0a73b0]/10 dark:bg-blue-400/20 text-[#0a73b0] dark:text-blue-400 rounded-full text-sm font-medium">
-                  {dataset.category}
-                </span>
-                <span className="text-sm text-gray-500 dark:text-gray-400">{dataset.size}</span>
-              </div>
-
-              <div className="flex items-center justify-between text-sm text-gray-500 dark:text-gray-400 mb-4">
-                <div className="flex items-center">
-                  <Download className="w-4 h-4 mr-1" />
-                  {dataset.downloads} downloads
-                </div>
-              </div>
-
-              <button className="w-full bg-gradient-to-r from-[#0a73b0] to-[#2a9bd0] dark:from-blue-500 dark:to-blue-600 text-white py-2 rounded-lg hover:opacity-90 transition-opacity flex items-center justify-center">
-                <Download className="w-4 h-4 mr-2" />
-                Download Dataset
-              </button>
+        <section
+          aria-labelledby="dataset-empty-title"
+          className="mx-auto max-w-4xl rounded-2xl border border-dashed border-sky-300 bg-white p-6 shadow-sm dark:border-sky-800 dark:bg-gray-800 sm:p-10"
+        >
+          <div className="mx-auto max-w-2xl text-center">
+            <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-sky-50 text-[#0a73b0] dark:bg-sky-950 dark:text-sky-300">
+              <Database aria-hidden="true" className="h-7 w-7" />
             </div>
-          ))}
-        </div>
+            <p className="mb-2 inline-flex items-center rounded-full bg-gray-100 px-3 py-1 text-sm font-medium text-gray-700 dark:bg-gray-700 dark:text-gray-200">
+              0 datasets published
+            </p>
+            <h2
+              id="dataset-empty-title"
+              className="mt-3 text-2xl font-semibold text-gray-900 dark:text-gray-100"
+            >
+              The first dataset is on its way
+            </h2>
+            <p className="mt-3 text-gray-600 dark:text-gray-300">
+              There aren’t any AzByteGems datasets to download yet. Subscribe
+              for an email when the library’s first dataset and examples are
+              ready.
+            </p>
+          </div>
 
-        <div className="mt-12 bg-white dark:bg-gray-800 rounded-lg shadow p-8 text-center">
-          <h2 className="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">
-            Looking for a specific dataset?
-          </h2>
-          <p className="text-gray-600 dark:text-gray-400 mb-6">
-            We're constantly adding new datasets. If you need something specific, let us know!
+          <div className="mx-auto mt-7 max-w-md">
+            <NewsletterSignup source="dataset-library" buttonLabel="Get dataset updates" />
+          </div>
+
+          <p className="mt-5 text-center text-sm text-gray-500 dark:text-gray-400">
+            Already looking for something to work on?{" "}
+            <Link
+              href="/blog"
+              className="font-medium text-[#0a73b0] underline underline-offset-4 hover:text-sky-700 dark:text-sky-300 dark:hover:text-sky-200"
+            >
+              Browse the tutorials
+            </Link>
+            .
           </p>
-          <Link
-            href="/contact"
-            className="inline-flex items-center text-[#0a73b0] dark:text-blue-400 hover:text-[#2a9bd0] dark:hover:text-blue-300 transition-colors"
-          >
-            Contact Us
-            <ExternalLink className="w-4 h-4 ml-2" />
-          </Link>
-        </div>
+        </section>
+
+        <section className="mx-auto mt-14 max-w-5xl" aria-labelledby="release-details-title">
+          <div className="mb-6 text-center">
+            <h2
+              id="release-details-title"
+              className="text-2xl font-bold text-gray-900 dark:text-gray-100"
+            >
+              What each release will include
+            </h2>
+            <p className="mt-2 text-gray-600 dark:text-gray-300">
+              Useful details to help you choose, understand, and work with a dataset.
+            </p>
+          </div>
+          <ul className="grid gap-4 md:grid-cols-3">
+            {releaseDetails.map(({ icon: Icon, title, description }) => (
+              <li
+                key={title}
+                className="rounded-xl border border-gray-200 bg-white p-6 dark:border-gray-700 dark:bg-gray-800"
+              >
+                <Icon aria-hidden="true" className="mb-4 h-6 w-6 text-[#0a73b0] dark:text-sky-300" />
+                <h3 className="font-semibold text-gray-900 dark:text-gray-100">{title}</h3>
+                <p className="mt-2 text-sm leading-6 text-gray-600 dark:text-gray-300">{description}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <nav
+          aria-label="Related learning resources"
+          className="mx-auto mt-12 flex max-w-5xl flex-col justify-between gap-4 rounded-xl bg-sky-50 p-6 dark:bg-sky-950/50 sm:flex-row sm:items-center"
+        >
+          <div className="flex items-start gap-3">
+            <BookOpen aria-hidden="true" className="mt-1 h-5 w-5 shrink-0 text-[#0a73b0] dark:text-sky-300" />
+            <div>
+              <h2 className="font-semibold text-gray-900 dark:text-gray-100">Keep learning while we build the library</h2>
+              <p className="mt-1 text-sm text-gray-600 dark:text-gray-300">Explore practical guides and developer resources already on AzByteGems.</p>
+            </div>
+          </div>
+          <div className="flex flex-wrap gap-4 sm:shrink-0">
+            <Link href="/blog" className="inline-flex items-center gap-1 font-semibold text-[#0a73b0] hover:underline dark:text-sky-300">
+              Tutorials <ArrowRight aria-hidden="true" className="h-4 w-4" />
+            </Link>
+            <Link href="/resources" className="inline-flex items-center gap-1 font-semibold text-[#0a73b0] hover:underline dark:text-sky-300">
+              Resources <ArrowRight aria-hidden="true" className="h-4 w-4" />
+            </Link>
+          </div>
+        </nav>
       </div>
-    </div>
+    </main>
   );
 }

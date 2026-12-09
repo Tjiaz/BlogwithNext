@@ -72,7 +72,7 @@ export default function Footer() {
             </Link>
             <p className="text-gray-400 mb-6 max-w-md">
               Your go-to destination for data science insights, machine learning
-              tutorials, and AI research. Explore articles, datasets, and
+              tutorials, and AI research. Explore articles and developer
               resources for data professionals.
             </p>
 

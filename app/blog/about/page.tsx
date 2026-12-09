@@ -68,11 +68,11 @@ export default function AboutPage() {
                 <Database className="w-5 h-5 text-[#0a73b0] dark:text-blue-400 mt-1 flex-shrink-0" />
                 <div>
                   <h3 className="font-semibold text-gray-900 dark:text-gray-100 mb-1">
-                    Curated Datasets
+                    Dataset Library in Development
                   </h3>
                   <p className="text-gray-600 dark:text-gray-400 text-sm">
-                    Access to carefully selected datasets for your machine
-                    learning and data science projects.
+                    We’re preparing a library of datasets with clear sources,
+                    licence details, data dictionaries, and practical examples.
                   </p>
                 </div>
               </div>

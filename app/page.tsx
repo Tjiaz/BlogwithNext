@@ -11,11 +11,11 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Practical Python, Data Science & AI Guides",
-  description: "Learn Python, data science, machine learning, and AI with clear tutorials, datasets, and practical resources from AzByteGems.",
+  description: "Learn Python, data science, machine learning, and AI with clear tutorials and practical resources from AzByteGems.",
   alternates: { canonical: "/" },
   openGraph: {
     title: "AzByteGems | Practical Python, Data Science & AI Guides",
-    description: "Clear tutorials, datasets, and practical resources for Python, data science, machine learning, and AI.",
+    description: "Clear tutorials and practical resources for Python, data science, machine learning, and AI.",
     url: "/",
   },
 };

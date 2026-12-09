@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     template: "%s | AzByteGems",
   },
   description:
-    "Explore clear, practical tutorials on Python, data science, machine learning, and AI, plus datasets and developer resources.",
+    "Explore clear, practical tutorials on Python, data science, machine learning, AI, and developer resources.",
   metadataBase: new URL("https://www.azbytegems.com"),
   icons: {
     icon: [
