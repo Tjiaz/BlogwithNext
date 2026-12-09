@@ -41,8 +41,10 @@ import {
   Quote,
   Strikethrough,
   Highlighter,
+  Play,
 } from "lucide-react";
 import { useState, useCallback } from "react";
+import { PythonCodeCell } from "./PythonCodeCellExtension";
 
 interface RichTextEditorProps {
   content: string;
@@ -76,6 +78,7 @@ export default function RichTextEditor({
         // Disable horizontalRule since we're using the separate extension
         horizontalRule: false,
       }),
+      PythonCodeCell,
       FontFamily,
       Image.configure({
         inline: true,
@@ -236,9 +239,9 @@ export default function RichTextEditor({
   }
 
   return (
-    <div className="border border-gray-300 rounded-lg overflow-hidden bg-white relative">
+    <div className="write-editor border border-gray-300 dark:border-gray-700 rounded-lg overflow-hidden bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 relative">
       {/* Toolbar */}
-      <div className="border-b border-gray-200 bg-gray-50 p-2 flex flex-wrap items-center gap-2">
+      <div className="border-b border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 p-2 flex flex-wrap items-center gap-2">
         {/* Headings */}
         <div className="flex items-center gap-1 border-r border-gray-300 pr-2">
           <button
@@ -409,6 +412,15 @@ export default function RichTextEditor({
             title="Code Block"
           >
             <Code2 className="w-4 h-4" />
+          </button>
+          <button
+            type="button"
+            onClick={() => editor.chain().focus().insertContent({ type: "pythonCodeCell", attrs: { code: "", output: "" } }).run()}
+            className="p-2 rounded hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors text-gray-700 dark:text-gray-200"
+            title="Insert runnable Python code cell"
+            aria-label="Insert runnable Python code cell"
+          >
+            <Play className="w-4 h-4" />
           </button>
         </div>
 
@@ -749,13 +761,31 @@ export default function RichTextEditor({
       </div>
 
       {/* Editor Content */}
-      <div className="min-h-[400px] prose prose-lg max-w-none dark:prose-invert">
+      <div className="min-h-[400px] prose prose-lg max-w-none dark:prose-invert bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100">
         <EditorContent editor={editor} />
         <style jsx global>{`
           .ProseMirror {
             padding: 1rem;
             min-height: 400px;
             outline: none;
+            color: #111827;
+            background-color: #ffffff;
+          }
+          .dark .write-editor .ProseMirror {
+            color: #f9fafb;
+            background-color: #111827;
+          }
+          .dark .write-editor .ProseMirror p.is-editor-empty:first-child::before {
+            color: #9ca3af;
+          }
+          .dark .write-editor button.text-gray-700,
+          .dark .write-editor label span.text-gray-700,
+          .dark .write-editor select {
+            color: #e5e7eb;
+          }
+          .dark .write-editor select {
+            border-color: #4b5563;
+            background-color: #1f2937;
           }
           .ProseMirror table {
             border-collapse: collapse;
