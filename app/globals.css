@@ -34,6 +34,16 @@ body {
   @apply bg-white dark:bg-gray-900;
 }
 
+/* Long-form tutorial copy benefits from a warmer, book-like reading face. */
+.article-prose {
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.8;
+}
+
+.article-prose :where(h1, h2, h3, h4, pre, code, table, .python-cell) {
+  font-family: var(--font-inter, Arial, sans-serif);
+}
+
 .gradient-text {
   @apply bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent;
 }

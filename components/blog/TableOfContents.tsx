@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { TocHeading } from "@/lib/article-toc";
-import { ChevronDown, List } from "lucide-react";
+import { ArrowRight, ChevronDown, List } from "lucide-react";
 
 /** Headings above this line (below the sticky nav) count as the current section. */
 const READING_LINE = 128;
@@ -129,7 +129,12 @@ export default function TableOfContents({
                   : "text-gray-600 dark:text-gray-400 hover:text-[#0a73b0] dark:hover:text-blue-400"
               }`}
             >
+              <span className="inline-flex items-start gap-2">
+                <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center" aria-hidden="true">
+                  {isActive ? <ArrowRight className="h-3.5 w-3.5" strokeWidth={2.5} /> : <span className="h-1 w-1 rounded-full bg-current opacity-50" />}
+                </span>
               {heading.text}
+              </span>
             </a>
           </li>
         );

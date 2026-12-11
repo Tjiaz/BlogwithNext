@@ -320,7 +320,7 @@ export default async function BlogPostPage({
               )}
 
               {/* Content */}
-              <div className="prose prose-lg max-w-none dark:prose-invert prose-headings:font-bold prose-headings:text-gray-900 dark:prose-headings:text-gray-100 prose-p:text-gray-700 dark:prose-p:text-gray-300 prose-a:text-[#0a73b0] dark:prose-a:text-blue-400 prose-a:no-underline hover:prose-a:underline prose-strong:font-bold prose-em:italic prose-ul:list-disc prose-ol:list-decimal">
+              <div className="article-prose prose prose-lg max-w-none dark:prose-invert prose-headings:font-bold prose-headings:text-gray-900 dark:prose-headings:text-gray-100 prose-p:text-gray-700 dark:prose-p:text-gray-300 prose-a:text-[#0a73b0] dark:prose-a:text-blue-400 prose-a:no-underline hover:prose-a:underline prose-strong:font-bold prose-em:italic prose-ul:list-disc prose-ol:list-decimal">
                 {articleHtml ? (
                   <div
                     dangerouslySetInnerHTML={{ __html: articleHtml }}
@@ -387,7 +387,9 @@ export default async function BlogPostPage({
             {showToc ? (
               <aside className="hidden lg:block">
                 <div className="sticky top-24">
-                  <TableOfContents headings={headings} />
+                  <div className="sticky top-24 rounded-xl border border-slate-200/80 bg-white/75 p-4 shadow-sm backdrop-blur-md dark:border-slate-700/80 dark:bg-gray-900/70">
+                    <TableOfContents headings={headings} />
+                  </div>
                   <ArticleSidebar currentPostId={post._id} placement="under-toc" />
                 </div>
               </aside>
