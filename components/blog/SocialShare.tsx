@@ -61,7 +61,7 @@ export default function SocialShare({
       setHasNativeShare(!!navigator.share);
     }
   }, [url]);
-  const encodedTitle = encodeURIComponent(title);
+  const encodedTitle = encodeURIComponent(`${title}\nFrom azbytegems.com`);
   const encodedDescription = encodeURIComponent(description || title);
   const encodedUrl = encodeURIComponent(shareUrl);
 

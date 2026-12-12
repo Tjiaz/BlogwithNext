@@ -13,6 +13,7 @@ import {
   isValidSlug,
   extractFirstImageFromContent,
   removeFirstImageFromContent,
+  getBestImage,
 } from "@/lib/utils";
 import { getArticle } from "@/lib/supabase-queries";
 import CommentSection from "@/components/comments/CommentSection";
@@ -43,13 +44,7 @@ export async function generateMetadata({
     .trim()
     .slice(0, 160);
   const canonical = `/${encodeURIComponent(post.slug || slug)}`;
-  const imageCandidate =
-    post.hero_image ||
-    post.filtered_images?.[0] ||
-    post.featuredImage ||
-    post.img ||
-    post.imageUrl ||
-    extractFirstImageFromContent(post.content || "");
+  const imageCandidate = getBestImage(post, post.content || "");
   const image = typeof imageCandidate === "string" && !imageCandidate.startsWith("data:")
     ? imageCandidate
     : undefined;

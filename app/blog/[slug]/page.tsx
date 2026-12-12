@@ -7,6 +7,7 @@ import { ObjectId } from "mongodb";
 import {
   extractFirstImageFromContent,
   removeFirstImageFromContent,
+  getBestImage,
 } from "@/lib/utils";
 import CommentSection from "@/components/comments/CommentSection";
 import RelatedArticles from "@/components/blog/RelatedArticles";
@@ -38,7 +39,7 @@ export async function generateMetadata({
     .trim()
     .slice(0, 160);
   const canonical = `/blog/${encodeURIComponent(post.slug || slug)}`;
-  const image = post.hero_image || post.filtered_images?.[0] || post.featuredImage || post.img || post.imageUrl || extractFirstImageFromContent(post.content || "");
+  const image = getBestImage(post, post.content || "");
   const socialImage = typeof image === "string" && !image.startsWith("data:") ? image : undefined;
 
   return {
