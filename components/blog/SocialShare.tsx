@@ -28,22 +28,35 @@ interface SocialShareProps {
   description?: string;
 }
 
+const PUBLIC_SITE_URL = "https://www.azbytegems.com";
+
+function getPublicShareUrl(value: string) {
+  try {
+    const shareUrl = new URL(value, PUBLIC_SITE_URL);
+    if (["localhost", "127.0.0.1", "0.0.0.0"].includes(shareUrl.hostname)) {
+      shareUrl.protocol = "https:";
+      shareUrl.hostname = "www.azbytegems.com";
+      shareUrl.port = "";
+    }
+    return shareUrl.toString();
+  } catch {
+    return PUBLIC_SITE_URL;
+  }
+}
+
 export default function SocialShare({
   title,
   url,
   description,
 }: SocialShareProps) {
   const [copied, setCopied] = useState(false);
-  const [shareUrl, setShareUrl] = useState(url || "");
+  const [shareUrl, setShareUrl] = useState(() => getPublicShareUrl(url));
   const [hasNativeShare, setHasNativeShare] = useState(false);
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
     setMounted(true);
-    // Only update URL if we're on the client and no URL was provided
-    if (typeof window !== "undefined" && !url) {
-      setShareUrl(window.location.href);
-    }
+    setShareUrl(getPublicShareUrl(url));
     if (typeof window !== "undefined" && typeof navigator !== "undefined") {
       setHasNativeShare(!!navigator.share);
     }

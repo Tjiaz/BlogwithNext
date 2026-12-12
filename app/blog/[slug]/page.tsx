@@ -16,10 +16,51 @@ import ViewTracker from "@/components/blog/ViewTracker";
 import LikeButton from "@/components/blog/LikeButton";
 import TableOfContents from "@/components/blog/TableOfContents";
 import { processArticleContent } from "@/lib/article-toc";
+import type { Metadata } from "next";
+
+const siteUrl = "https://www.azbytegems.com";
 
 // Make article pages dynamic to prevent build-time generation
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const post = await getPost(slug);
+  if (!post) return { title: "Article not found", robots: { index: false, follow: false } };
+
+  const description = (post.description || post.excerpt || post.summary || `${post.title} — a practical guide from AzByteGems.`)
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, 160);
+  const canonical = `/blog/${encodeURIComponent(post.slug || slug)}`;
+  const image = post.hero_image || post.filtered_images?.[0] || post.featuredImage || post.img || post.imageUrl || extractFirstImageFromContent(post.content || "");
+  const socialImage = typeof image === "string" && !image.startsWith("data:") ? image : undefined;
+
+  return {
+    title: post.title,
+    description,
+    alternates: { canonical },
+    openGraph: {
+      type: "article",
+      siteName: "AzByteGems",
+      title: post.title,
+      description,
+      url: canonical,
+      images: socialImage ? [{ url: socialImage, alt: post.title }] : undefined,
+    },
+    twitter: {
+      card: socialImage ? "summary_large_image" : "summary",
+      title: post.title,
+      description,
+      images: socialImage ? [socialImage] : undefined,
+    },
+  };
+}
 
 async function getPost(slug: string): Promise<any | null> {
   try {
@@ -281,7 +322,7 @@ export default async function BlogPostPage({
               {/* Social Share */}
               <SocialShare
                 title={post.title}
-                url={`${process.env.NEXTAUTH_URL || "http://localhost:3000"}/blog/${slug}`}
+                url={`${siteUrl}/blog/${encodeURIComponent(post.slug || slug)}`}
                 description={post.description}
               />
 

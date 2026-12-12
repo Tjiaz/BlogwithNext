@@ -43,7 +43,13 @@ export async function generateMetadata({
     .trim()
     .slice(0, 160);
   const canonical = `/${encodeURIComponent(post.slug || slug)}`;
-  const imageCandidate = post.hero_image || post.featuredImage || post.img || post.imageUrl;
+  const imageCandidate =
+    post.hero_image ||
+    post.filtered_images?.[0] ||
+    post.featuredImage ||
+    post.img ||
+    post.imageUrl ||
+    extractFirstImageFromContent(post.content || "");
   const image = typeof imageCandidate === "string" && !imageCandidate.startsWith("data:")
     ? imageCandidate
     : undefined;
@@ -54,6 +60,7 @@ export async function generateMetadata({
     alternates: { canonical },
     openGraph: {
       type: "article",
+      siteName: "AzByteGems",
       title: post.title,
       description,
       url: canonical,
@@ -371,7 +378,7 @@ export default async function BlogPostPage({
               {/* Social Share */}
               <SocialShare
                 title={post.title}
-                url={`${process.env.NEXTAUTH_URL || "http://localhost:3000"}/${slug}`}
+                url={`${siteUrl}/${encodeURIComponent(post.slug || slug)}`}
                 description={post.description}
               />
 
