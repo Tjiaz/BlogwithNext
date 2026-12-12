@@ -479,23 +479,34 @@ async function getArticleUncached(slug: string): Promise<Article | null> {
       .select("*")
       .eq("slug", slug)
       .eq("is_published", true)
-      .single();
+      .maybeSingle();
 
-    // If not found by slug, try by ID (UUID)
-    if (error || !article) {
+    // Only UUID-shaped values can be compared against the id column.
+    // Passing a normal slug to this UUID column creates avoidable PostgREST 400s.
+    const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(slug);
+    if (!error && !article && isUuid) {
       const { data: articleById, error: errorById } = await supabase
         .from("final_articles")
         .select("*")
         .eq("id", slug)
         .eq("is_published", true)
-        .single();
+        .maybeSingle();
 
-      if (errorById || !articleById) {
-        console.log("❌ [getArticle] Article not found for slug:", slug);
+      if (errorById) {
+        console.error("❌ [getArticle] Supabase ID lookup error:", errorById);
         return null;
       }
-
       article = articleById;
+    }
+
+    if (error) {
+      console.error("❌ [getArticle] Supabase slug lookup error:", error);
+      return null;
+    }
+
+    if (!article) {
+      console.log("❌ [getArticle] Article not found for slug:", slug);
+      return null;
     }
 
     console.log("✅ [getArticle] Found article:", article.title);
