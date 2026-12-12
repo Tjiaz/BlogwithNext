@@ -75,7 +75,7 @@ export default function ArticleSidebar({
   const underToc = placement === "under-toc";
 
   return (
-    <div className={below ? "mt-12 border-t border-gray-200 pt-12 dark:border-gray-700" : underToc ? "space-y-6" : "lg:col-span-1"}>
+    <div className={below ? "mt-12 border-t border-gray-200 pt-12 dark:border-gray-700" : underToc ? "mt-6 space-y-6" : "lg:col-span-1"}>
       <div className={below ? "grid grid-cols-1 items-start gap-6 md:grid-cols-2" : underToc ? "space-y-6" : "sticky top-24 space-y-6"}>
         {/* Ad Space - Top of Sidebar */}
         {!underToc && <EzoicAd
