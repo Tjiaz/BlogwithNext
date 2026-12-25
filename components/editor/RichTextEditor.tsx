@@ -265,7 +265,7 @@ export default function RichTextEditor({
               if (level === 0) editor.chain().focus().setParagraph().run();
               else editor.chain().focus().setHeading({ level }).run();
             }}
-            className="px-2 py-1 text-sm border border-gray-300 rounded"
+            className="px-2 py-1 text-sm border border-gray-300 rounded bg-white text-gray-900 dark:bg-gray-800 dark:text-gray-100 dark:border-gray-600 focus:outline-none focus:ring-2 focus:ring-[#0a73b0]"
           >
             <option value={0}>Paragraph</option>
             {[1, 2, 3, 4, 5, 6].map((level) => <option key={level} value={level}>Heading {level}</option>)}
@@ -355,7 +355,7 @@ export default function RichTextEditor({
             aria-label="Font size in pixels"
             title="Font size in pixels (10–72); clear to reset"
             placeholder="Size"
-            className="w-16 px-2 py-1 text-sm border border-gray-300 rounded"
+            className="w-16 px-2 py-1 text-sm border border-gray-300 rounded bg-white text-gray-900 placeholder:text-gray-500 dark:bg-gray-800 dark:text-gray-100 dark:border-gray-600 dark:placeholder:text-gray-400 [color-scheme:light] dark:[color-scheme:dark] focus:outline-none focus:ring-2 focus:ring-[#0a73b0]"
           />
           <select
             onChange={(e) => {
@@ -366,7 +366,7 @@ export default function RichTextEditor({
                 editor.chain().focus().unsetFontFamily().run();
               }
             }}
-            className="px-2 py-1 text-sm border border-gray-300 rounded hover:bg-gray-200 focus:outline-none focus:ring-2 focus:ring-[#0a73b0]"
+            className="px-2 py-1 text-sm border border-gray-300 rounded bg-white text-gray-900 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-100 dark:border-gray-600 dark:hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-[#0a73b0]"
             title="Font Family"
             defaultValue=""
           >
