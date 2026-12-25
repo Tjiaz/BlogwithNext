@@ -112,8 +112,7 @@ export default function TableOfContents({
       />
       {headings.map((heading) => {
         const isActive = activeId === heading.id;
-        const indent =
-          heading.level === 4 ? "pl-9" : heading.level === 3 ? "pl-6" : "pl-3";
+        const indent = heading.level <= 2 ? "pl-3" : heading.level === 3 ? "pl-6" : "pl-9";
         return (
           <li key={heading.id}>
             <a

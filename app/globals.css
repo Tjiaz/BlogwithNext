@@ -44,6 +44,54 @@ body {
   font-family: var(--font-inter, Arial, sans-serif);
 }
 
+/* Shared reading rhythm for published articles and the writing canvas. */
+.article-prose,
+.write-editor .ProseMirror {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  line-height: 1.8;
+  overflow-wrap: break-word;
+}
+
+.article-prose :is(h1, h2, h3, h4, h5, h6),
+.write-editor .ProseMirror :is(h1, h2, h3, h4, h5, h6) {
+  font-family: var(--font-inter, Arial, sans-serif);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  scroll-margin-top: 6.5rem;
+  margin: 2em 0 0.65em;
+}
+
+.article-prose h1, .write-editor .ProseMirror h1 { font-size: clamp(1.8rem, 1.5rem + 1.4vw, 2.5rem); }
+.article-prose h2, .write-editor .ProseMirror h2 { font-size: clamp(1.5rem, 1.25rem + 1vw, 2rem); }
+.article-prose h3, .write-editor .ProseMirror h3 { font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.6rem); }
+.article-prose h4, .write-editor .ProseMirror h4 { font-size: 1.2rem; }
+.article-prose h5, .write-editor .ProseMirror h5 { font-size: 1.1rem; }
+.article-prose h6, .write-editor .ProseMirror h6 { font-size: 1rem; }
+
+.article-prose p,
+.write-editor .ProseMirror p {
+  margin: 0 0 1.1em;
+}
+
+.article-prose > :first-child,
+.write-editor .ProseMirror > :first-child { margin-top: 0; }
+
+.article-prose p:empty,
+.write-editor .ProseMirror p:empty { margin: 0; }
+
+.article-prose :is(ul, ol),
+.write-editor .ProseMirror :is(ul, ol) { margin: 1em 0; padding-left: 1.6em; }
+.article-prose li > p,
+.write-editor .ProseMirror li > p,
+.article-prose :is(td, th) p,
+.write-editor .ProseMirror :is(td, th) p { margin: 0; }
+
+.article-prose img { max-width: 100%; height: auto; }
+.article-prose pre { max-width: 100%; overflow-x: auto; white-space: pre; }
+.article-prose table { display: block; max-width: 100%; overflow-x: auto; }
+
 .gradient-text {
   @apply bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent;
 }

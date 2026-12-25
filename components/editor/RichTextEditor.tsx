@@ -8,6 +8,7 @@ import TextAlign from "@tiptap/extension-text-align";
 import Underline from "@tiptap/extension-underline";
 import Placeholder from "@tiptap/extension-placeholder";
 import FontFamily from "@tiptap/extension-font-family";
+import { TextStyle, FontSize } from "@tiptap/extension-text-style";
 import { Table } from "@tiptap/extension-table";
 import { TableRow } from "@tiptap/extension-table-row";
 import { TableCell } from "@tiptap/extension-table-cell";
@@ -21,8 +22,6 @@ import {
   Bold,
   Italic,
   Underline as UnderlineIcon,
-  Heading1,
-  Heading2,
   Link as LinkIcon,
   AlignLeft,
   AlignCenter,
@@ -63,13 +62,15 @@ export default function RichTextEditor({
   const [imageUrl, setImageUrl] = useState("");
   const [showVideoDialog, setShowVideoDialog] = useState(false);
   const [videoUrl, setVideoUrl] = useState("");
+  const [sizeInput, setSizeInput] = useState("");
 
   const editor = useEditor({
     immediatelyRender: false,
+    shouldRerenderOnTransaction: true,
     extensions: [
       StarterKit.configure({
         heading: {
-          levels: [1, 2],
+          levels: [1, 2, 3, 4, 5, 6],
         },
         // Disable strike since we're using the separate extension
         strike: false,
@@ -79,6 +80,8 @@ export default function RichTextEditor({
         horizontalRule: false,
       }),
       PythonCodeCell,
+      TextStyle,
+      FontSize,
       FontFamily,
       Image.configure({
         inline: true,
@@ -238,36 +241,35 @@ export default function RichTextEditor({
     return null;
   }
 
+  const applyFontSize = () => {
+    const size = Number(sizeInput);
+    if (sizeInput.trim() === "") {
+      editor.commands.unsetFontSize();
+    } else if (Number.isFinite(size) && size >= 10 && size <= 72) {
+      editor.commands.setFontSize(`${size}px`);
+    }
+  };
+
   return (
     <div className="write-editor border border-gray-300 dark:border-gray-700 rounded-lg overflow-hidden bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 relative">
       {/* Toolbar */}
       <div className="border-b border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 p-2 flex flex-wrap items-center gap-2">
         {/* Headings */}
         <div className="flex items-center gap-1 border-r border-gray-300 pr-2">
-          <button
-            type="button"
-            onClick={() => editor.chain().focus().toggleHeading({ level: 1 }).run()}
-            className={`p-2 rounded hover:bg-gray-200 transition-colors ${
-              editor.isActive("heading", { level: 1 })
-                ? "bg-[#0a73b0] text-white"
-                : "text-gray-700"
-            }`}
-            title="Heading 1"
+          <select
+            aria-label="Paragraph style"
+            title="Paragraph style"
+            value={[1, 2, 3, 4, 5, 6].find((level) => editor.isActive("heading", { level })) || 0}
+            onChange={(event) => {
+              const level = Number(event.target.value) as 0 | 1 | 2 | 3 | 4 | 5 | 6;
+              if (level === 0) editor.chain().focus().setParagraph().run();
+              else editor.chain().focus().setHeading({ level }).run();
+            }}
+            className="px-2 py-1 text-sm border border-gray-300 rounded"
           >
-            <Heading1 className="w-4 h-4" />
-          </button>
-          <button
-            type="button"
-            onClick={() => editor.chain().focus().toggleHeading({ level: 2 }).run()}
-            className={`p-2 rounded hover:bg-gray-200 transition-colors ${
-              editor.isActive("heading", { level: 2 })
-                ? "bg-[#0a73b0] text-white"
-                : "text-gray-700"
-            }`}
-            title="Heading 2"
-          >
-            <Heading2 className="w-4 h-4" />
-          </button>
+            <option value={0}>Paragraph</option>
+            {[1, 2, 3, 4, 5, 6].map((level) => <option key={level} value={level}>Heading {level}</option>)}
+          </select>
         </div>
 
         {/* Text Formatting */}
@@ -336,6 +338,25 @@ export default function RichTextEditor({
 
         {/* Font Family */}
         <div className="flex items-center gap-1 border-r border-gray-300 pr-2">
+          <input
+            type="number"
+            min={10}
+            max={72}
+            step={1}
+            value={sizeInput}
+            onChange={(event) => setSizeInput(event.target.value)}
+            onBlur={applyFontSize}
+            onKeyDown={(event) => {
+              if (event.key === "Enter") {
+                event.preventDefault();
+                event.currentTarget.blur();
+              }
+            }}
+            aria-label="Font size in pixels"
+            title="Font size in pixels (10–72); clear to reset"
+            placeholder="Size"
+            className="w-16 px-2 py-1 text-sm border border-gray-300 rounded"
+          />
           <select
             onChange={(e) => {
               const font = e.target.value;

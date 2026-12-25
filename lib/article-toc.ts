@@ -1,12 +1,12 @@
 export type TocHeading = {
   id: string;
   text: string;
-  level: 2 | 3 | 4;
+  level: 1 | 2 | 3 | 4 | 5 | 6;
 };
 
 type RawSection = {
   index: number;
-  level: 2 | 3 | 4;
+  level: 1 | 2 | 3 | 4 | 5 | 6;
   text: string;
   existingId?: string;
 };
@@ -55,7 +55,7 @@ function addIdToOpeningTag(source: string, tagStart: number, id: string): string
 
 /**
  * Injects stable ids into article sections and returns a table-of-contents list.
- * Uses h2–h4 when the article has them. Articles that mark sections with a
+ * Uses semantic headings when the article has them. Articles that mark sections with a
  * bold-only paragraph get those titles instead.
  */
 export function processArticleContent(html: string): {
@@ -66,15 +66,25 @@ export function processArticleContent(html: string): {
     return { html: html || "", headings: [] };
   }
 
+  // Older articles sometimes saved numbered subsection labels as paragraphs.
+  // Promote only short, standalone labels such as "3.1 SQLite".
+  html = html.replace(/<p(\s[^>]*)?>([\s\S]*?)<\/p>/gi, (original, attrs = "", inner: string) => {
+    const text = stripHtml(inner);
+    const match = /^(\d+(?:\.\d+){1,3})\s+[^\n]+$/.exec(text);
+    if (!match || text.length > 90 || /[.!?:;]$/.test(text) || /<(?:img|br|code)\b/i.test(inner)) return original;
+    const level = Math.min(6, match[1].split(".").length + 1);
+    return `<h${level}${attrs}>${inner}</h${level}>`;
+  });
+
   const semantic: RawSection[] = [];
-  const headingRe = /<(h[2-4])(\s[^>]*)?>([\s\S]*?)<\/\1>/gi;
+  const headingRe = /<(h[1-6])(\s[^>]*)?>([\s\S]*?)<\/\1>/gi;
   let match: RegExpExecArray | null;
   while ((match = headingRe.exec(html))) {
     const text = stripHtml(match[3]);
     if (!text) continue;
     semantic.push({
       index: match.index,
-      level: Number(match[1][1]) as 2 | 3 | 4,
+      level: Number(match[1][1]) as TocHeading["level"],
       text,
       existingId: match[2]?.match(/\bid\s*=\s*["']([^"']+)["']/i)?.[1],
     });
